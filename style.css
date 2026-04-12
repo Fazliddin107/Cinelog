@@ -1,0 +1,567 @@
+/* =========================================
+   1. CSS Variables (Theming System)
+========================================= */
+:root {
+    /* Dark Theme (Default - Letterboxd inspired) */
+    --bg-main: #14181c;
+    --bg-header: rgba(20, 24, 28, 0.95);
+    --bg-card: #1b2228;
+    --bg-input: #2c3440;
+    --text-main: #9ab;
+    --text-heading: #ffffff;
+    --accent-color: #00e054; /* Letterboxd Green */
+    --accent-hover: #40bcf4; /* Letterboxd Blue */
+    --border-color: #2c3440;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    
+    --font-main: 'Inter', sans-serif;
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+    /* Light Theme */
+    --bg-main: #f5f8fa;
+    --bg-header: rgba(255, 255, 255, 0.95);
+    --bg-card: #ffffff;
+    --bg-input: #e1e8ed;
+    --text-main: #445566;
+    --text-heading: #14181c;
+    --accent-color: #00b044;
+    --accent-hover: #209cd4;
+    --border-color: #d1d8dd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   2. Base & Reset
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================================
+   3. Header (Sticky & Glassmorphism)
+========================================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg-header);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-heading);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Search Box */
+.search-container {
+    position: relative;
+}
+
+.search-container input {
+    background-color: var(--bg-input);
+    border: 1px solid transparent;
+    color: var(--text-heading);
+    padding: 8px 15px 8px 35px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition);
+    width: 250px;
+}
+
+.search-container input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(0, 224, 84, 0.2);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.icon-btn:hover {
+    color: var(--text-heading);
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    background-color: var(--accent-hover);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================================
+   4. Main Content & Grid
+========================================= */
+main {
+    flex: 1;
+    padding: 40px 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+#sectionTitle {
+    color: var(--text-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Grid Layout */
+.movies-grid {
+    display: grid;
+    /* Responsive Grid: Adjusts automatically without media queries */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+/* Movie Poster Card */
+.movie-card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--bg-card);
+    aspect-ratio: 2 / 3; /* Standard Movie Poster Ratio */
+    box-shadow: 0 4px 10px var(--shadow-color);
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* Hover Overlay (Letterboxd Style) */
+.movie-overlay {
+    position: absolute;
+    inset: 0; /* Fills the card */
+    background: rgba(20, 24, 28, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    border: 2px solid var(--accent-color);
+    border-radius: 6px;
+    transition: opacity 0.2s ease;
+    padding: 15px;
+    text-align: center;
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.05); /* GPU Accelerated */
+}
+
+.overlay-rating {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.overlay-title {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.overlay-year {
+    color: #9ab;
+    font-size: 0.85rem;
+}
+
+/* Loading Spinner */
+.loader-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+    display: none; /* Hidden by default */
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    margin-top: 40px;
+}
+
+/* Modal Background */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+/* Modal Box */
+.modal-content {
+    background-color: var(--bg-card);
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    width: 80%;
+    max-width: 900px;
+    border-radius: 15px;
+    position: relative;
+    color: white;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 30px;
+    color: #9ab;
+    cursor: pointer;
+    z-index: 99999; /* Hamma narsadan ustun qilib qo'yadi */
+    pointer-events: auto; /* Bosish imkoniyatini majburlab yoqadi */
+    transition: 0.3s;
+}
+
+.close-btn:hover { color: var(--accent-color); }
+
+/* Modal Ichidagi Grid */
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+.modal-poster {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.modal-info h2 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.modal-meta {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.modal-overview {
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* --- PREMIUM MODAL TABS --- */
+.modal-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 10px 0;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+}
+
+.tab-btn:hover { color: #fff; }
+
+.tab-btn.active {
+    color: var(--accent-color);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.tab-content { display: none; animation: fadeIn 0.4s ease; }
+.tab-content.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- CREW & CAST CARDS --- */
+.crew-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.03);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.crew-card:hover {
+    border-color: var(--accent-color);
+    background: rgba(0, 224, 84, 0.05);
+    transform: translateX(5px);
+}
+
+/* --- AWARDS SECTION --- */
+.award-box {
+    background: linear-gradient(145deg, #1b2228, #2c3440);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #f59e0b; /* Gold color */
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- LOAD MORE TUGMASI --- */
+.btn-load-more {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-load-more:hover {
+    background: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 224, 84, 0.4);
+}
+
+/* X tugmasini eng tepaga olib chiqish (Bosilishi oson bo'lishi uchun) */
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 30px;
+    color: #9ab;
+    cursor: pointer;
+    z-index: 9999; /* Boshqa elementlar ustida turishi shart */
+    transition: 0.3s;
+}
+
+/* 1. Oyna chegarasini qulflash (X tugmasi uchib ketmasligi uchun) */
+.modal-content {
+    position: relative !important; 
+}
+
+/* 2. X tugmasini "Hukmdor" qilish */
+.close-btn {
+    position: absolute !important;
+    top: -15px !important;  /* Oynadan biroz tashqariga chiqaramiz */
+    right: -15px !important;
+    font-size: 25px !important;
+    color: #fff !important;
+    background-color: rgba(255, 0, 0, 0.9) !important; /* Aniq ko'rinishi uchun qizil qildim */
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    z-index: 2147483647 !important; /* Brauzer ruxsat bergan eng yuqori qatlam */
+    pointer-events: auto !important; /* Bosish imkoniyatini majburlab yoqadi */
+    transition: 0.2s !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
+}
+
+.close-btn:hover {
+    background-color: #ff0000 !important;
+    transform: scale(1.1) !important;
+}
+
+/* Ro'yxat ko'rinishi rejimi */
+.movies-grid.list-mode {
+    grid-template-columns: 1fr !important; /* Faqat bitta ustun */
+    gap: 15px;
+}
+
+.movies-grid.list-mode .movie-card {
+    display: flex;
+    aspect-ratio: auto;
+    height: 120px;
+    background: var(--bg-card);
+}
+
+.movies-grid.list-mode .movie-poster {
+    width: 80px;
+    height: 100%;
+}
+
+.movies-grid.list-mode .movie-overlay {
+    position: static;
+    opacity: 1;
+    background: transparent;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex: 1;
+    border: none;
+}
+
+.close-btn:hover { color: #fff; transform: scale(1.1); }
+
+.award-icon { font-size: 2.5rem; color: #f59e0b; }
+.award-text h4 { color: #fff; margin-bottom: 5px; }
+.award-text p { color: var(--text-main); font-size: 0.9rem; }
+
+/* Person Modal Biography */
+.bio-text { max-height: 200px; overflow-y: auto; padding-right: 10px; color: #9ab; line-height: 1.6;}
+.bio-text::-webkit-scrollbar { width: 5px; }
+.bio-text::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 5px; }
+
+/* X tugmasini qutqarish operatsiyasi */
+#closeMovieModal, #closePersonModal, .close-btn {
+    position: fixed !important; /* Oyna bilan birga qimirlamaydi */
+    top: 30px !important;
+    right: 50px !important;
+    display: block !important;
+    visibility: visible !important;
+    z-index: 99999999 !important; /* Dunyodagi eng yuqori qatlam */
+    color: #ff4757 !important; /* Qizil rang - aniq ko'rinishi uchun */
+    font-size: 50px !important; /* Kattaroq qildik */
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.9) !important; /* Orqasiga oq fon berdik */
+    width: 60px !important;
+    height: 60px !important;
+    text-align: center !important;
+    border-radius: 50% !important;
+    line-height: 55px !important;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5) !important;
+}
