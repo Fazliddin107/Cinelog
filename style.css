@@ -565,3 +565,63 @@ main {
     line-height: 55px !important;
     box-shadow: 0 0 20px rgba(0,0,0,0.5) !important;
 }
+
+/* =========================================
+   MOBIL MOSLASHUV (RESPONSIVE)
+========================================= */
+@media (max-width: 768px) {
+    /* Header va Qidiruv */
+    .header-content {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .search-container input { width: 100%; }
+
+    /* Modal oyna (Telefon uchun) */
+    .modal-content {
+        width: 95% !important;
+        margin: 5% auto !important;
+        padding: 20px !important;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative !important;
+        top: 0 !important;
+        right: 0 !important;
+    }
+
+    .modal-grid {
+        grid-template-columns: 1fr !important; /* Rasm va matn ustma-ust */
+        gap: 15px;
+    }
+
+    /* Modal ichidagi rasm */
+    .modal-left { width: 100% !important; }
+    .modal-left img { max-height: 300px; object-fit: cover; }
+
+    /* "X" tugmasini qat'iy joylashtirish */
+    #closeMovieModal, #closePersonModal, .close-btn {
+        position: absolute !important;
+        top: 10px !important;
+        right: 10px !important;
+        left: auto !important;
+        width: 40px !important;
+        height: 40px !important;
+        background: var(--accent-color) !important;
+        color: #000 !important;
+        border-radius: 50% !important;
+        font-size: 24px !important;
+        line-height: 40px !important;
+        z-index: 10001 !important;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5) !important;
+        visibility: visible !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Videoni sig'dirish */
+    iframe {
+        height: 200px !important;
+        width: 100% !important;
+    }
+}
